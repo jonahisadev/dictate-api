@@ -1,0 +1,19 @@
+services:
+
+  # API Service
+  api:
+    build:
+      context: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - REDIS_URL=redis://redis:6379
+
+  # Redis for BullMQ
+  redis:
+    image: "redis:latest"
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./data/redis_data:/data
